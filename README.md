@@ -117,6 +117,7 @@ pip install playwright pandas openpyxl && playwright install chromium
 python run_validation.py             # runs the 8 browser tests, writes validation-log.csv and filter_results.csv
 python build_validation_workbook.py  # builds dashboard-validation.xlsx from the template and the test captures
 ```
+**Live dashboard:** https://swynex-kpi-dashboard.netlify.app/
 
 ## Author
 
