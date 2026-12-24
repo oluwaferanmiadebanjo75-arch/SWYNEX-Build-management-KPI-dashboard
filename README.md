@@ -6,7 +6,7 @@ An interactive management dashboard for a simulated retail business. It has mont
 
 > All data is **synthetic practice data** supplied by SWYNEX. It contains no real customer or student records, passwords or API keys.
 
-![Dashboard screenshot](dashboard-screenshot.png)
+(dashboard-screenshot.png)
 
 ## What it shows
 
