@@ -1,0 +1,33 @@
+T01 [PASS] Normal input: 30 filter combinations vs Task 2
+  expected: All 30 filters (All, 4 regions, 5 months, 20 month x region) show net sales, gross profit and margin equal to the Task 2 table and return rate equal to a pandas calculation; All = 699,180.00 net sales
+  observed: 30 of 30 filters match; All shows net sales 699,180.00, gross profit 244,662.88, margin 35.0%, return rate 8.1%; mismatches: none; page errors: none
+
+T02 [PASS] Missing or empty input
+  expected: Missing-columns file and zero-byte file: clear error shown, previous data kept (net sales unchanged); header-only file: 0 rows used and the no-data state with '-' in the cards
+  observed: Missing columns: 'Could not load synthetic_missing_columns.csv: missing column category. Showing the previous data.' (net sales still 699,180.00); zero-byte: 'Could not load zero.csv: the file is empty. Showing the previous data.' (still 699,180.00); header-only: 'Loaded synthetic_empty_header_only.csv: 0 rows used, 0 excluded as invalid.', no-data state visible=True, net sales card '-'
+
+T03 [PASS] Constraint violation
+  expected: Only V1 used (net sales 160.00); 7 rows (returned=2, quantity -3, impossible date, non-numeric cost, blank region, quantity 2.5, blank price) excluded and reported
+  observed: Note: 'Loaded synthetic_constraint_violations.csv: 1 rows used, 7 excluded as invalid.'; net sales 160.00, gross profit 60.00
+
+T04 [PASS] Manually calculated subset
+  expected: Hand-worked: North = 200 + 150 = 350 net sales, cost 210, profit 140, margin 40.0%, return rate 1/3 = 33.3%. South (one returned order) = 0 net sales, margin N/A, return rate 100.0%. All: 350, 140, 40.0%, 2/4 = 50.0%
+  observed: All: 350.00 / 140.00 / 40.0% / 50.0%; North: 350.00 / 140.00 / 40.0% / 33.3%; South: 0.00 / 0.00 / N/A / 100.0%
+
+T05 [PASS] No-data state
+  expected: January + South has no rows in this file: 'No data' message shown, cards show '-', charts hidden; Reset filters restores net sales 360.00
+  observed: No-data message visible=True; net sales card '-'; charts hidden=True; after Reset: net sales 360.00, message hidden=True
+
+T06 [PASS] Reset filters
+  expected: March + South shows 17,780.00; Reset returns both filters to All and net sales to 699,180.00
+  observed: March + South: 17,780.00; after Reset the active chips are ['m:All', 'r:All'] and net sales is 699,180.00
+
+T07 [PASS] Reconciliation panel
+  expected: Across all 30 filters the on-page Task 2 reconciliation never shows CHECK; net sales, gross profit and margin read OK every time; return rate reads OK where Task 2 publishes it (All, each month, each region)
+  observed: 120 status cells read: OK=100, see tests=20, CHECK=0
+
+T08 [PASS] Chart labels and highlighting
+  expected: Category chart lists Accessories, Electronics, Home, Office; regional chart lists East, North, South, West and highlights the selected region (South)
+  observed: Category labels ['Accessories', 'Electronics', 'Home', 'Office']; region labels ['East', 'North', 'South', 'West']; highlighted ['South']
+
+SUMMARY: 8/8 passed 
